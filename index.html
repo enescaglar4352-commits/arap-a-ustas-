@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="Profesyonel Arapça öğrenme uygulaması - 40 ünite, gramer odaklı eğitim, interaktif alıştırmalar">
+    <meta name="keywords" content="Arapça öğren, Arabic, Arapça kursu, dil öğrenme">
+    <meta name="author" content="Arapça Ustası">
+
+    <title>Arapça Ustası - Profesyonel Arapça Öğrenme</title>
+
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1cb0f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Arapça Ustası">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- ============ LOADING SCREEN ============ -->
+        <div id="loading-screen" class="screen active">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p style="font-size: 1.5rem; font-weight: 700; margin-top: 20px;">Arapça Ustası</p>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Yükleniyor...</p>
+            </div>
+        </div>
+
+        <!-- ============ MAIN LAYOUT ============ -->
+        <div id="main-layout" class="hidden">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="flag-icon" title="Türkçe">🇹🇷</div>
+                </div>
+
+                <div class="header-center">
+                    <!-- Streak Counter -->
+                    <div class="stat-pill fire" title="Günlük seri">
+                        <span class="icon">🔥</span>
+                        <span id="streak-display">0</span>
+                    </div>
+
+                    <!-- XP Counter -->
+                    <div class="stat-pill gem" title="Toplam puan">
+                        <span class="icon">💎</span>
+                        <span id="xp-display">0</span>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="profile-mini" onclick="router.navigate('profile')" title="Profil">
+                        <span class="icon">👤</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main id="content-area">
+                <!-- Dynamic content injected by JavaScript -->
+            </main>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-item active" data-target="home" onclick="router.navigate('home')" title="Ana Sayfa">
+                    <div class="icon-box">🏠</div>
+                    <span>Dersler</span>
+                </button>
+                <button class="nav-item" data-target="leaderboard" onclick="router.navigate('leaderboard')"
+                    title="Sıralama">
+                    <div class="icon-box">🏆</div>
+                    <span>Sıralama</span>
+                </button>
+                <button class="nav-item" data-target="profile" onclick="router.navigate('profile')" title="Profil">
+                    <div class="icon-box">👤</div>
+                    <span>Profil</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- ============ FULLSCREEN LESSON MODE ============ -->
+        <div id="lesson-mode" class="hidden">
+            <!-- Lesson Header -->
+            <div class="lesson-header">
+                <button class="close-btn" onclick="LessonEngine.quit()" title="Dersten çık">✕</button>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="lesson-progress"></div>
+                </div>
+
+                <div class="hearts" title="Canlar">
+                    <span>❤️</span>
+                    <span id="lives-display">∞</span>
+                </div>
+            </div>
+
+            <!-- Lesson Content -->
+            <div id="lesson-content">
+                <!-- Dynamic slide content -->
+            </div>
+
+            <!-- Lesson Footer -->
+            <div class="lesson-footer">
+                <!-- Feedback Area -->
+                <div id="feedback-area" class="hidden">
+                    <div class="feedback-content">
+                        <div class="feedback-icon"></div>
+                        <div class="feedback-text">
+                            <h3 id="feedback-title"></h3>
+                            <p id="feedback-msg"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button id="check-btn" class="action-btn" onclick="LessonEngine.handleAction()">
+                    KONTROL ET
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ SCRIPTS ============ -->
+    <!-- Data -->
+    <script src="data.js"></script>
+
+    <!-- Application -->
+    <script src="app.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('✅ Service Worker registered:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.warn('❌ Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
